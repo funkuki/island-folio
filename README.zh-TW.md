@@ -6,7 +6,9 @@
 
 # island-folio
 
-用 three.js 從零蓋一座可以走進小屋的 3D 迷你世界小島，當成你的作品集網站。這是一個 [Claude Code](https://claude.com/claude-code) 的 Skill。
+用 three.js 從零蓋一座可以走進小屋的 3D 迷你世界小島，當成你的作品集網站。
+
+這是一個 [Agent Skill](https://agentskills.io/home)，在 [Claude Code](https://claude.com/claude-code) 上製作和測試。它使用開放的 `SKILL.md` 格式，Codex 等支援 Agent Skills 的工具應該也能使用，但尚未測試。下面的說明以 Claude Code 為例。
 
 島上每間小屋是一個入口，點進去就到你的作品。你決定島名、小屋、島主和配色，Claude 寫程式，一個階段一個階段蓋給你看。最後得到的是一個完整的網站專案，可以自己修改和部署。
 
@@ -55,6 +57,8 @@ git clone https://github.com/funkuki/island-folio.git ~/.claude/skills/island-fo
 
 裝好後開一個新的 Claude Code session，才會讀到這個 skill。
 
+用 Codex 的話，改放到 `~/.agents/skills/island-folio`（尚未測試）。
+
 ## 怎麼用
 
 ### 1. 開一個空資料夾
@@ -63,7 +67,7 @@ git clone https://github.com/funkuki/island-folio.git ~/.claude/skills/island-fo
 
 ### 2. 說你想蓋一座島
 
-直接說「幫我蓋一座我的小島」，或輸入：
+直接說「幫我蓋一座我的小島」，或在 Claude Code 輸入：
 
 ```
 /island-folio

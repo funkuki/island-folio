@@ -6,7 +6,9 @@
 
 # island-folio
 
-Build a small 3D island with three.js, with houses you can walk into, and use it as your portfolio site. This is a Skill for [Claude Code](https://claude.com/claude-code).
+Build a small 3D island with three.js, with houses you can walk into, and use it as your portfolio site.
+
+This is an [Agent Skill](https://agentskills.io/home), built and tested with [Claude Code](https://claude.com/claude-code). It uses the open `SKILL.md` format, so it should also work in Codex and other tools that support Agent Skills, though that hasn't been tested yet. The steps below use Claude Code.
 
 Each house on the island is a doorway to one of your works. You choose the island's name, house, owner and colors; Claude writes the code and builds it with you one stage at a time. You end up with a complete website project that you can edit and deploy yourself.
 
@@ -57,6 +59,8 @@ git clone https://github.com/funkuki/island-folio.git ~/.claude/skills/island-fo
 
 Then start a new Claude Code session so it picks up the skill.
 
+For Codex, put it in `~/.agents/skills/island-folio` instead (not tested yet).
+
 ## How to use it
 
 ### 1. Start with an empty folder
@@ -65,7 +69,7 @@ All of the island's files go here. Open Claude Code in that folder.
 
 ### 2. Say you want an island
 
-Just say "Build me my own little island", or type:
+Just say "Build me my own little island", or type this in Claude Code:
 
 ```
 /island-folio

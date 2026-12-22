@@ -63,7 +63,7 @@ description: 用 three.js 從零蓋一座可以走進小屋的 3D 迷你世界�
 | 4 | 島主（最初唯一的居民）、走路網、行為、對話泡泡 | features.md「居民」 |
 | 5 | 早上、午後、晚上三種光線和切換 | features.md「光線」 |
 | 6 | 載入畫面、標題、設定選單、音效、手機版調整 | features.md「聲音與 UI」 |
-| 7 | 部署設定（`vercel.json`、`base`）、`npm run build` 通過、整理 `CLAUDE.md`（檔案地圖）和 `DEVLOG.md` | 下面的「完成的標準」 |
+| 7 | 部署設定（`vercel.json`、`base`）、`npm run build` 通過、整理專案說明檔（檔案地圖；Claude Code 用 `CLAUDE.md`，Codex 等其他工具用 `AGENTS.md`）和 `DEVLOG.md` | 下面的「完成的標準」 |
 
 第 1 階段的範圍：地面先畫出小路、屋地和田的顏色，才看得出配色分不分得開；池塘和階梯只做高低，水面和踏階第 2 階段才有，回報時先告訴使用者。還沒有做光線，先放 features.md「光線」表裡的午後數值，天空用一個底色就好。
 
@@ -71,7 +71,7 @@ description: 用 three.js 從零蓋一座可以走進小屋的 3D 迷你世界�
 
 第 7 階段的部署設定：打包到 `dist/<路徑>/`（例如 `outDir: 'dist/mini-world'`），`vercel.json` 的 `outputDirectory` 用 `dist`，並把 `/` 轉到 `/<路徑>/`，這樣網址和檔案位置才對得上。先用只供應靜態檔的伺服器打開 `dist`，確認頁面和 `assets` 都不是 404。只準備設定，要真的部署先問使用者。
 
-授權檔：第 1 階段建立專案時，把這個 skill 的 [LICENSE](LICENSE) 原封不動複製到使用者的專案根目錄，檔名用 `LICENSE-island-folio`，不要蓋掉使用者自己的 `LICENSE`。整理 `CLAUDE.md` 時註明這個檔案和「關於」的出處不要刪。
+授權檔：第 1 階段建立專案時，把這個 skill 的 [LICENSE](LICENSE) 原封不動複製到使用者的專案根目錄，檔名用 `LICENSE-island-folio`，不要蓋掉使用者自己的 `LICENSE`。整理專案說明檔時註明這個檔案和「關於」的出處不要刪。
 
 每一階段完成後：
 
