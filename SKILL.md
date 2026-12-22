@@ -69,6 +69,8 @@ description: 用 three.js 從零蓋一座可以走進小屋的 3D 迷你世界�
 
 第 7 階段的部署設定：打包到 `dist/<路徑>/`（例如 `outDir: 'dist/mini-world'`），`vercel.json` 的 `outputDirectory` 用 `dist`，並把 `/` 轉到 `/<路徑>/`，這樣網址和檔案位置才對得上。先用只供應靜態檔的伺服器打開 `dist`，確認頁面和 `assets` 都不是 404。只準備設定，要真的部署先問使用者。
 
+授權檔：第 1 階段建立專案時，把這個 skill 的 [LICENSE](LICENSE) 原封不動複製到使用者的專案根目錄，檔名用 `LICENSE-island-folio`，不要蓋掉使用者自己的 `LICENSE`。整理 `CLAUDE.md` 時註明這個檔案和「關於」的出處不要刪。
+
 每一階段完成後：
 
 1. 在 `npm run dev` 的預覽裡實際打開檢查，桌機和 390px 手機各截一張圖，確認 console 沒有錯誤。沒有瀏覽器工具可以截圖時，直接說明，請使用者打開預覽看。
@@ -92,6 +94,7 @@ description: 用 three.js 從零蓋一座可以走進小屋的 3D 迷你世界�
 - 點 open 的小屋能進入正確網址；帶著 `mini-world:last` 回來時，鏡頭從那扇門退出。島上還沒有 open 的小屋時，暫時把島主的小屋設成 open、填一個測試網址來驗證，測完還原。
 - `?time=morning`、`?time=afternoon`、`?time=night` 都能直接看到對應畫面。
 - 手機 390px 寬可以旋轉、縮放、點小屋，畫面維持流暢。
+- 「關於」最下方有出處連結，專案根目錄有 `LICENSE-island-folio`。
 
 ## 蓋好之後
 

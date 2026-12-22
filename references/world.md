@@ -12,7 +12,7 @@
 ```
 index.html, vite.config.js（base: '/mini-world/'）, vercel.json
 island.md           第 0 步問出來的島主、小屋、居民、配色
-src/site.js         島名、副標、「關於」的介紹
+src/site.js         島名、副標、「關於」的介紹和出處
 src/boot.js         先顯示載入畫面，再載入 main.js
 src/main.js         場景、鏡頭、點擊、轉場、主迴圈
 src/ui.js           介紹卡、對話泡泡、光線切換、設定選單

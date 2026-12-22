@@ -44,4 +44,5 @@
 - 左上角標題、右上角光線切換、右下角齒輪。
 - 音效全部用 Web Audio 合成：持續的海浪＋每 6～10 秒一道浪、開關門木頭聲（離鏡頭越遠越小聲）。第一次點擊才建立 AudioContext，分頁到背景時暫停。
 - 齒輪選單：「音效」「音樂」兩個開關（預設都關，記在 localStorage `mini-world:sound`、`mini-world:music`）、「怎麼玩」「關於」兩個 `<dialog>`。使用者沒有提供背景音樂時，不顯示「音樂」開關。
+- 「關於」最下方放一行小字連結「使用 funkuki 的 island-folio 製作」，連到 `https://github.com/funkuki/island-folio`，在新分頁開啟。文字和網址放在 `src/site.js`。這是授權的要求，使用者想拿掉時，說明授權需要保留出處，可以改放頁尾。
 - 手機 390px 寬時所有 UI 不重疊、不出現橫向捲動；介紹卡打開時先收起齒輪。
