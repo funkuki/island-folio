@@ -88,7 +88,7 @@ Claude asks them one group at a time. If you haven't decided on something, use t
 | The owner's personality, and 3–5 lines they say when clicked | Easygoing, loves walks; "Welcome to my pocket island!" |
 | Palette | C Autumn jam |
 
-Claude writes your answers into `island.md` and starts building only after you approve it.
+Claude drafts the About text from your answers, writes everything into `island.md`, and starts building only after you approve it.
 
 ### 4. Build it stage by stage
 
