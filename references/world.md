@@ -5,7 +5,8 @@
 - 材質統一用一個 `mat(color, opts)`：`MeshPhysicalMaterial`，`roughness 0.74`、`metalness 0`、`sheen 0.32`、`sheenRoughness 0.8`、`sheenColor #fff`，同色同參數共用快取。不描邊、不用卡通 shader。
 - 色票由使用者在第 0 步選定，寫在 `src/world/palette.js` 的 `PALETTE`，見 [palettes.md](palettes.md)。地形、植物、海水都從這裡取色。小屋的主題色、居民、光線不在 `PALETTE`，跟著各自的資料走。
 - 形狀：圓角方塊（`RoundedBoxGeometry`）、凹凸團塊 `lumpy()`（球體加雜訊位移，用在樹冠、灌木、岩石）、物件底下放柔和的接觸陰影圓片。
-- 效能：不會動的裝飾用 `bakeStatic()` 依材質合併成少數幾個網格；陰影只開一盞方向光；手機（390px 寬）也要順。
+- 數量和大小：居民高約 1.2、門高約 1.4、小屋高 3.3～3.7；樹約 50 棵，高約居民的 2 倍；灌木約 30 叢、路燈 10 盞上下。
+- 效能：不會動的裝飾用 `bakeStatic()` 依材質合併成少數幾個網格；陰影只開一盞方向光；手機（390px 寬）也要順。看全島時參考上限：繪製次數約 120、三角形約 50 萬（`renderer.info.render`，含陰影）。
 
 ## 檔案結構（每個檔案一個職責）
 
@@ -16,13 +17,13 @@ src/site.js         島名、副標、「關於」的介紹和出處
 src/boot.js         先顯示載入畫面，再載入 main.js
 src/main.js         場景、鏡頭、點擊、轉場、主迴圈
 src/ui.js           介紹卡、對話泡泡、光線切換、設定選單
-src/houses.js       小屋名冊 HOUSES、樹洞 HOLLOW、STATUS_LABEL、houseUrl()
+src/houses.js       小屋名冊 HOUSES、樹洞 HOLLOW、STATUS_LABEL、正式網域 DOMAIN、houseUrl()
 src/sound.js        Web Audio 合成音效；src/music.js 背景音樂（預設關）
 src/world/palette.js PALETTE 色票（換配色只改這裡）
 src/world/kit.js    mat、rbox、lumpy、雜訊、接觸陰影、bakeStatic
 src/world/layout.js 地圖本體：heightAt()、LOTS、HOLLOW_SITE、SITES、設施、GRAPH、POIS、OBSTACLES
 src/world/terrain.js  把地面、海、植物、設施組起來（plants.js、props.js、ocean.js）
-src/world/buildings.js 各小屋外觀 BUILDERS（一開始只有島主的小屋，之後加一間寫一個；屋頂共用 gableRoof／hipRoof／coneRoof）、施工中、空地、樹洞
+src/world/buildings.js 各小屋外觀 BUILDERS（一開始只有島主的小屋，之後加一間寫一個）、施工中、空地、樹洞
 src/world/doors.js  會開關的門
 src/world/lighting.js 早上／午後／晚上 MOODS（預設跟當地時間；?time= 可指定）
 src/characters/index.js 居民名冊；behaviors.js 行為清單；walker.js 執行；critter.js 島主的模型
@@ -32,9 +33,11 @@ src/characters/index.js 居民名冊；behaviors.js 行為清單；walker.js 執
 
 ## 地圖（`layout.js`，`heightAt(x, z)` 是整座島高度的唯一來源）
 
+- 座標軸：+z 是畫面前方，+x 是右邊，1 單位約 1 公尺。下面只給方位，實際座標自己定，定好後從上方看一次，確認設施、小路和屋地沒有互相重疊。
+- 高度分兩個函式：`groundAt` 是地面本身，給地形網格和海水深淺用；`heightAt` 是站上去的高度，等於 `groundAt` 再加上階梯踏階和碼頭木板，給居民和物件用。
 - 島半徑約 25，海岸線用 `coastR(θ)`（幾個正弦疊加的不規則圓），外面是海，海床 -3.4。
 - 四層高度：沙灘 0.45、主台地 1.5、後方高台 3.2、高台上的山頂 4.9。台地邊緣用平滑步階（smoothstep），不要垂直懸崖描線。
-- 前方偏右有沙灘；中央廣場（噴水池）；左邊一個池塘；主台地右邊兩塊田（玉米、番茄）；山頂有燈塔；右前方伸出木棧碼頭；4 張長椅（岬角看海、沙灘上方、燈塔旁、廣場邊）。
-- 台地之間至少 3 條階梯或坡道（石階 2 條、通往沙灘的木階 1 條），階梯也寫進 `heightAt`。
-- 5 塊屋地 `LOTS`：0 右邊水邊、1 高台中央、2 高台左邊、3 左前方、4 高台右邊；每塊有 `x, z, rotY, front, r`。樹洞 `HOLLOW_SITE` 在池塘後面。`SITES = [...LOTS, HOLLOW_SITE]` 用來整地和讓花草避開。
-- 走路網 `GRAPH`（節點＋邊，A* `findPath`）連到每間小屋門前、廣場、碼頭、田、燈塔、長椅、沙灘；行為目的地 `POIS`；樹、路燈、灌木放置時用 `addObstacle()` 登記，居民走路用 `steer()` 繞開。
+- 前方偏右有沙灘；中央廣場（噴水池）；左邊一個池塘；主台地右邊兩塊田（玉米、番茄；果實的顏色跟著 `layout.js` 的 `FIELDS` 資料走，不用 `accent`，不然有的配色會長出藍番茄）；山頂有燈塔；右前方伸出木棧碼頭；4 張長椅（岬角看海、沙灘上方、燈塔旁、廣場邊）。
+- 台地之間至少 3 條階梯或坡道（石階 2 條、通往沙灘的木階 1 條），階梯兩個函式都要算進去：`groundAt` 是平順的斜坡，`heightAt` 是一階一階的。
+- 5 塊屋地 `LOTS`：0 右邊水邊、1 高台中央、2 高台左邊、3 左前方、4 高台右邊；每塊有 `x, z, rotY, front, r`：`rotY` 是門面對的方向（0＝朝前方），`front` 是門前站位的座標 `[x, z]`，`r` 是整地半徑，約 2.9。樹洞 `HOLLOW_SITE` 在池塘後面。`SITES = [...LOTS, HOLLOW_SITE]` 用來整地和讓花草避開。
+- 走路網 `GRAPH`（節點＋邊，A* `findPath`）連到每間小屋門前、廣場（節點繞著噴水池排一圈，不要放在正中央）、碼頭、田、燈塔、長椅、沙灘；行為目的地 `POIS`；樹、路燈、灌木放置時用 `addObstacle()` 登記，居民走路用 `steer()` 繞開。
