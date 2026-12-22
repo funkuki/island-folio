@@ -81,10 +81,10 @@ Claude asks them one group at a time. If you haven't decided on something, use t
 
 | Question | Example |
 |---|---|
-| Owner and island name | Owner "Cheng", island "Cheng's Pocket Island" |
+| Owner and island name | Owner "Makoto", island "Makoto's Pocket Island" |
 | Domain | Leave it empty if you don't have one yet |
 | Which house | Teapot house |
-| The house's name, description and link | "Cheng's Home"; leave the link empty if it isn't ready |
+| The house's name, description and link | "Makoto's Home"; leave the link empty if it isn't ready |
 | The owner's personality, and 3–5 lines they say when clicked | Easygoing, loves walks; "Welcome to my pocket island!" |
 | Palette | C Autumn jam |
 
