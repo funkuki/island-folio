@@ -73,6 +73,13 @@ For Codex, put it in `~/.agents/skills/island-folio` instead (not tested yet).
 
 All of the island's files go here. Open Claude Code in that folder.
 
+Building an island means creating many files and running many commands, so Manual mode will keep asking for permission. Pick a permission mode before you start (use the mode selector in the desktop app, or press `Shift+Tab` in the terminal):
+
+- **Auto**: asks the least. Claude Code checks in the background that each action is safe. Not every account has this option.
+- **Accept edits**: doesn't ask before editing the island's files, but still asks for things like installing packages and reading the skill's guides.
+
+If you'd rather approve every action yourself, stay in Manual mode. Whichever you choose, Claude still stops after every stage for your OK.
+
 ### 2. Say you want an island
 
 Just say "Build me my own little island", or type this in Claude Code:
