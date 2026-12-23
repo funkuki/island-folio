@@ -138,8 +138,8 @@ Add a link in `src/houses.js` and set the status to `open`.
 **Will everyone's island look the same?**
 The layout is the same: a round island with similar landmarks. The exact positions and details vary a little, and the palette, house and content are yours.
 
-**Can I have a house that isn't one of the three?**
-Pick one of the three for the first house. When you add more, Claude suggests a few looks based on your work.
+**Can I have a house or an animal that isn't one of the three?**
+Yes, from the second house on. For the first one, pick one of the three house and owner pairs. When you add more, Claude suggests a few pairs of house and animal based on your work, and you can also ask for a specific animal.
 
 **I changed the palette and the preview shows an error.**
 Save `vite.config.js` again and it recovers.
@@ -151,6 +151,8 @@ That's the size of three.js itself. You can ignore it.
 
 - There is one layout, the round island, with no weather, seasons or 2D map.
 - Visitors look at the island from above; they can't walk around as a character.
+- The only animals built so far are the bear, the white cat and the pink bunny. New animals share the same body and movements, so ones with a very different shape, such as a bird or a fish, are untested and may not turn out well.
+- To use your own animal or character, give Claude your drawing or model file and work out together how to bring it onto the island. This is untested too. Please use only characters you have the rights to.
 - What's inside a house is your own website. This skill doesn't build the pages for your works.
 
 ## What's in this folder
