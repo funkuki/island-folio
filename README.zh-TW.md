@@ -47,15 +47,21 @@
 
 ## 安裝
 
-需要 [Claude Code](https://claude.com/claude-code) 和 [Node.js](https://nodejs.org/) 20 以上。
+需要 [Claude Code](https://claude.com/claude-code)、[Node.js](https://nodejs.org/) 20 以上和 [Git](https://git-scm.com/)。不確定有沒有裝，可以請 Claude Code 幫你檢查。
 
-把這個 repo 放進 Claude Code 的 skills 資料夾：
+把這個 repo 的連結貼給 Claude Code，請它幫你安裝；或自己把 repo 放進 skills 資料夾：
 
 ```bash
 git clone https://github.com/funkuki/island-folio.git ~/.claude/skills/island-folio
 ```
 
 裝好後開一個新的 Claude Code session，才會讀到這個 skill。
+
+已經裝過，想更新到最新版：
+
+```bash
+git -C ~/.claude/skills/island-folio pull
+```
 
 用 Codex 的話，改放到 `~/.agents/skills/island-folio`（尚未測試）。
 
@@ -129,6 +135,9 @@ Claude 會依你的回答擬好「關於」的文字，和所有答案一起整�
 小屋有四種狀態：`open` 營業中、`building` 施工中、`soon` 即將開放、`vacant` 招募住民。只有 `open` 而且填了網址的小屋才能進去。
 
 ## 常見問題
+
+**Claude Code 詢問能不能讀取檔案，出現「Path is outside allowed working directories」？**
+這是正常的權限詢問，不是出錯。skill 裝在 `~/.claude/skills/island-folio/`，不在你蓋島的資料夾裡，所以 Claude 讀它的說明檔和圖片前會先問你。確認路徑是這個資料夾，就可以按允許；選「一律允許」，之後讀同一個資料夾就不會再問。
 
 **小屋沒有「進入」按鈕？**
 在 `src/houses.js` 填上網址，並把狀態改成 `open`。

@@ -49,15 +49,21 @@ You can also mix them, or give Claude a few colors you like and ask for a new pa
 
 ## Install
 
-You need [Claude Code](https://claude.com/claude-code) and [Node.js](https://nodejs.org/) 20 or later.
+You need [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) 20 or later and [Git](https://git-scm.com/). If you're not sure you have them, ask Claude Code to check.
 
-Put this repo in Claude Code's skills folder:
+Paste this repo's link into Claude Code and ask it to install the skill, or put the repo in the skills folder yourself:
 
 ```bash
 git clone https://github.com/funkuki/island-folio.git ~/.claude/skills/island-folio
 ```
 
 Then start a new Claude Code session so it picks up the skill.
+
+To update a copy you've already installed:
+
+```bash
+git -C ~/.claude/skills/island-folio pull
+```
 
 For Codex, put it in `~/.agents/skills/island-folio` instead (not tested yet).
 
@@ -131,6 +137,9 @@ You can also edit it yourself. The content lives in separate data files:
 A house has one of four statuses: `open`, `building` (under construction), `soon` (opening soon) or `vacant` (empty lot). Visitors can enter only houses that are `open` and have a link.
 
 ## Questions
+
+**Claude Code asks to read a file and says "Path is outside allowed working directories". Is something wrong?**
+No, this is a normal permission request. The skill lives in `~/.claude/skills/island-folio/`, outside your island's folder, so Claude asks before reading its guides and images. Check that the path is in that folder, then allow it. If you choose to always allow it, Claude won't ask again for the same folder.
 
 **Why is there no Enter button on my house?**
 Add a link in `src/houses.js` and set the status to `open`.
