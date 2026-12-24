@@ -73,12 +73,7 @@ For Codex, put it in `~/.agents/skills/island-folio` instead (not tested yet).
 
 All of the island's files go here. Open Claude Code in that folder.
 
-Building an island means creating many files and running many commands, so Manual mode will keep asking for permission. Pick a permission mode before you start (use the mode selector in the desktop app, or press `Shift+Tab` in the terminal):
-
-- **Auto**: asks the least. Claude Code checks in the background that each action is safe. Not every account has this option.
-- **Accept edits**: doesn't ask before editing the island's files, but still asks for things like installing packages and reading the skill's guides.
-
-If you'd rather approve every action yourself, stay in Manual mode. Whichever you choose, Claude still stops after every stage for your OK.
+Building an island means creating many files, so Manual mode will keep asking for permission. Before you start, switch the permission mode to Accept edits (use the mode selector in the desktop app, or press `Shift+Tab` in the terminal). See [Permission requests](#permission-requests) for what Claude will ask and how to answer.
 
 ### 2. Say you want an island
 
@@ -123,6 +118,32 @@ You can stop partway. Next time, open Claude Code in the same folder and say "Ke
 
 Stage 7 prepares the settings for [Vercel](https://vercel.com/), but **nothing goes online by itself**. When you're ready, ask Claude to deploy it. The island lives at `/mini-world/` by default; tell Claude if you want a different path.
 
+## Permission requests
+
+Claude Code asks before it does certain things. That's normal, not an error. How often it asks depends on the permission mode:
+
+| Mode | What it asks while building |
+|---|---|
+| Manual | May ask every time it creates or edits a file; the most requests |
+| **Accept edits (recommended)** | Doesn't ask before editing the island's files; only the requests in the next table remain |
+| Auto | Asks the least. Claude Code checks in the background that actions are safe. If the option is missing or grayed out, your model, app version or organization settings may not support it |
+
+In Accept edits, you may still see these:
+
+| When | What it's asking | What to answer |
+|---|---|---|
+| Before and during stage 1 | To read the guides, images and license in `~/.claude/skills/island-folio/`; it may say "Path is outside allowed working directories" | Check that the path is in that folder, then always allow. It may ask once more for a different subfolder |
+| Stage 1 | `npm install`: installs three.js and Vite | Always allow |
+| End of each stage | `npm run build`: checks that the site builds | Always allow, and later stages won't ask again |
+| Stage 7 | `npm run preview`: opens the finished build on your own computer to check it. If you've already allowed `npm run`, it may not ask | Always allow |
+
+- Always allowing a command applies only to this island's folder. It's saved in `.claude/settings.local.json`; delete that line to undo it.
+- Claude waits until you answer. Stage 1 has the most requests, so stay nearby for that one.
+- If you don't understand a request, you can decline it and ask Claude to explain it in plain words.
+- Claude should ask you in the chat before deleting files, running `git push` or deploying. If a request like that appears and you haven't discussed it, don't allow it.
+
+This list comes from one full test build, stages 1 to 7; the skill has since been adjusted to ask less. Claude's commands vary a little each time, so yours may not match exactly.
+
 ## After it's built
 
 In the same folder, just tell Claude:
@@ -146,7 +167,7 @@ A house has one of four statuses: `open`, `building` (under construction), `soon
 ## Questions
 
 **Claude Code asks to read a file and says "Path is outside allowed working directories". Is something wrong?**
-No, this is a normal permission request. The skill lives in `~/.claude/skills/island-folio/`, outside your island's folder, so Claude asks before reading its guides and images. Check that the path is in that folder, then allow it. If you choose to always allow it, Claude won't ask again for the same folder.
+No. The skill is installed outside your island's folder, so Claude asks before reading its guides. See [Permission requests](#permission-requests).
 
 **Why is there no Enter button on my house?**
 Add a link in `src/houses.js` and set the status to `open`.
@@ -168,7 +189,7 @@ That's the size of three.js itself. You can ignore it.
 - There is one layout, the round island, with no weather, seasons or 2D map.
 - Visitors look at the island from above; they can't walk around as a character.
 - The only animals built so far are the bear, the white cat and the pink bunny. New animals share the same body and movements, so ones with a very different shape, such as a bird or a fish, are untested and may not turn out well.
-- To use your own animal or character, give Claude your drawing or model file and work out together how to bring it onto the island. This is untested too. Please use only characters you have the rights to.
+- To use your own animal or character, give Claude your drawing or model file and work out together how to bring it onto the island. Rebuilding the owner from character art has been tested; loading a model file (`.glb`) has not. Please use only characters you have the rights to.
 - What's inside a house is your own website. This skill doesn't build the pages for your works.
 
 ## What's in this folder
