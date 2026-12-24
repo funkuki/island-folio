@@ -134,7 +134,7 @@ In Accept edits, you may still see these:
 
 | When | What it's asking | What to answer |
 |---|---|---|
-| Before and during stage 1 | To read the guides, images and license in `~/.claude/skills/island-folio/`; it may say "Path is outside allowed working directories" | Check that the path is in that folder, then always allow. It may ask once more for a different subfolder |
+| Before and during stage 1 | To read the guides and images in `~/.claude/skills/island-folio/`; it may say "Path is outside allowed working directories" | Check that the path is in that folder, then always allow. It may ask once more for a different subfolder |
 | Stage 1 | `npm install`: installs three.js and Vite | Always allow |
 | End of each stage | `npm run build`: checks that the site builds | Always allow, and later stages won't ask again |
 | Stage 7 | `npm run preview`: opens the finished build on your own computer to check it. If you've already allowed `npm run`, it may not ask | Always allow |
@@ -204,8 +204,6 @@ That's the size of three.js itself. You can ignore it.
 
 ## License
 
-Free for personal use and learning only. You may modify it, but you may not resell it or use it commercially.
+This skill is released under the [MIT License](LICENSE). You're free to use, modify and share it, including commercially. If you share or adapt the skill itself, please keep funkuki's copyright notice and the license text.
 
-You may use a personal portfolio containing your own modifications to look for a job or freelance work, as long as you credit the source and keep the name funkuki and the license file. Claude adds a credit link to the island's About page and puts the license file in your project; please don't remove them.
-
-See [LICENSE](LICENSE) for the full terms.
+The islands you build with it are yours, for personal portfolios or commercial projects, and you don't need to include the license file. Claude adds a one-line credit link at the bottom of the About page. Keeping it helps more people find this skill, but you're welcome to remove it.
